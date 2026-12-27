@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #111113;
+  --bg-surface: #17171A;
+  --bg-surface-elevated: #1C1C20;
+  --border-subtle: rgba(231, 226, 217, 0.12);
+  --text-primary: #E7E2D9;
+  --text-muted: #9E9A92;
+  --accent: #B48A5A;
+  --accent-hover: #C59B6D;
+}
+
+@theme {
+  --color-charcoal-deep: #111113;
+  --color-charcoal-surface: #17171A;
+  --color-charcoal-elevated: #1C1C20;
+  --color-offwhite: #E7E2D9;
+  --color-warmgrey: #9E9A92;
+  --color-gold: #B48A5A;
+  --color-gold-hover: #C59B6D;
+
+  --font-display: "Anton", "Bebas Neue", Impact, sans-serif;
+  --font-condensed: "Bebas Neue", "Anton", sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-script: "Caveat", "Dancing Script", cursive;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--bg-page);
+  }
+}
+
+/* Subtle editorial texture */
+.bg-film-grain {
+  background-image: radial-gradient(rgba(231, 226, 217, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Low-opacity architectural background typography */
+.portfolio-editorial-text {
+  color: rgba(231, 226, 217, 0.055);
+  -webkit-text-stroke: 1px rgba(231, 226, 217, 0.075);
+}
+
+/* Elevated Charcoal & Warm Gold editorial surface */
+.bronze-card-gradient {
+  background: linear-gradient(155deg, #1C1C20 0%, #17171A 55%, #111113 100%);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-page);
+}
+::-webkit-scrollbar-thumb {
+  background: #2A2A2F;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
